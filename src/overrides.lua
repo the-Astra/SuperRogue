@@ -412,6 +412,16 @@ function Game:main_menu(change_context)
     return ret
 end
 
+local debuff_text_ref = SMODS.should_use_debuffed_description
+function SMODS.should_use_debuffed_description(conf)
+    local ret = debuff_text_ref(conf)
+    conf = conf or {}
+    if conf.card and conf.card:get_key() == 'c_sr_mod_cons' then
+        ret = false
+    end
+    return ret
+end
+
 --#region Compat
 
 if Giga then

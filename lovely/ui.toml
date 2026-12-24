@@ -36,17 +36,3 @@ position = "at"
 payload = '''
 tab_buttons[#tab_buttons+1] = UIBox_button({id = 'tab_but_'..(v.label or ''), ref_table = v, button = 'change_tab', label = {v.label}, minh = 0.8*args.scale, minw = 2.5*args.scale, col = true, choice = true, scale = args.text_scale, chosen = v.chosen, func = v.func, colour = v.colour or args.colour, focus_args = {type = 'none'}})
 '''
-
-# Prevent Debuff loc_vars override
-[[patches]]
-[patches.pattern]
-target = 'card.lua'
-pattern = '''
-elseif self.debuff then
-'''
-position = 'at'
-payload = '''
-elseif self.debuff and self.config.center_key ~= 'c_sr_mod_cons' then
-'''
-match_indent = true
-times = 1
